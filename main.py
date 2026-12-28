@@ -1,38 +1,32 @@
-"""A one-line restaurant review filed from the kitchen ceiling.
+"""Ceiling-mounted critic, reporting for duty.
 
-The critic is the smoke detector: it watched dinner happen, smelled
-every stage of the disaster, and delivered its verdict at full volume
-before the pan had even finished confessing.
+A smoke detector spends its whole life waiting quietly above the
+table, so when it finally speaks up during dessert, the kitchen
+has truly earned the interruption. This tiny program delivers
+that one-line verdict and files it where the contest expects it.
 """
 
 import os
 
 CEILING_CRITIC_VERDICT = (
-    "Zero stars: the chef called it 'blackened,' but I was screaming "
-    "before the garlic even had a chance to confess."
+    "I screamed at dessert before anyone tasted it: your creme brulee "
+    "was not torched, it was cremated, and I want new batteries."
 )
 
+OUTPUT_DIRECTORY = "/output"
+OUTPUT_FILENAME = "entry.txt"
 
-def sound_the_alarm_review() -> str:
-    """Return the detector's scathing, single-line verdict."""
+
+def file_the_review() -> str:
+    """Persist the detector's verdict and hand it back for display."""
+    assert "\n" not in CEILING_CRITIC_VERDICT, "review must stay on one line"
+    assert len(CEILING_CRITIC_VERDICT) < 140, "review must stay under 140 characters"
+    os.makedirs(OUTPUT_DIRECTORY, exist_ok=True)
+    destination = os.path.join(OUTPUT_DIRECTORY, OUTPUT_FILENAME)
+    with open(destination, "w", encoding="utf-8") as review_card:
+        review_card.write(CEILING_CRITIC_VERDICT + "\n")
     return CEILING_CRITIC_VERDICT
 
 
-def publish_from_the_ceiling() -> None:
-    review_text = sound_the_alarm_review()
-    assert "\n" not in review_text and len(review_text) <= 160, (
-        "ceiling critic must keep the review to one short line"
-    )
-    print(review_text)
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as sink:
-            sink.write(review_text + "\n")
-    except OSError:
-        # A review shouted from the ceiling still counts when the
-        # output folder is not writable in this environment.
-        pass
-
-
 if __name__ == "__main__":
-    publish_from_the_ceiling()
+    print(file_the_review())
